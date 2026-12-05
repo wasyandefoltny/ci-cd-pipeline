@@ -32,7 +32,7 @@ pipeline {
         stage('Test') {
             steps {
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-                    sh '.venv/bin/behave -f pretty -f allure_behave.formatter:AllureFormatter -o allure-results'
+                    sh '.venv/bin/behave -f allure_behave.formatter:AllureFormatter -o allure-results -f pretty'
                 }
             }
         }
