@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Demo</title>
+<style>
+body { font-family: Arial,sans-serif; background: #f3f4f6; display: grid; place-items: center; min-height: 95vh; }
+main { background: white; padding: 32px; width: 300px; border: 1px solid #d1d5db; border-radius: 8px; }
+input, button { display: block; box-sizing: border-box; width: 100%; padding: 12px; margin: 8px 0 16px; }
+button { background: #2563eb; color: white; border: 0; cursor: pointer; }
+#message { min-height: 24px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Sign in</h1>
+<form id="login-form" novalidate>
+<label for="username">Username</label>
+<input id="username" type="text">
+<label for="password">Password</label>
+<input id="password" type="password">
+<button id="login" type="submit">Sign in</button>
+</form>
+<p id="message" role="status"></p>
+</main>
+<script>
+document.getElementById('login-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    let message;
+    if (!username || !password) {
+        message = 'Please fill in all fields';
+    } else if (username === 'student' && password === 'demo123') {
+        message = 'Login successful';
+    } else {
+        message = 'Invalid credentials';
+    }
+    document.getElementById('message').textContent = message;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+selenium==4.27.1
+behave==1.2.6
+webdriver-manager==4.0.2
+allure-behave==2.13.5
+pylint==3.3.3
